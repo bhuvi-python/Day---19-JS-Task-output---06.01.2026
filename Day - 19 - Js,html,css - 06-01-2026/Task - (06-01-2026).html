@@ -1,0 +1,789 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="JavaScript Practice Tasks">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Tasks 1–50</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  padding:20px;
+}
+section{
+  border:1px solid #999;
+  padding:15px;
+  margin-bottom:20px;
+}
+button{
+  margin-top:8px;
+}
+.highlight{
+  border:2px solid red;
+  background:#ffeaea;
+}
+.hidden{
+  display:none;
+}
+.two-column{
+  display:flex;
+}
+.two-column div{
+  width:50%;
+  padding:15px;
+  border:1px solid #000;
+}
+/*Task - 40*/
+ header, footer{
+    background:#333;
+    color:white;
+    padding:15px;
+    text-align:center;
+  }
+
+  nav{
+    background:#555;
+    color:white;
+    padding:10px;
+    text-align:center;
+  }
+
+  main{
+    display:flex;
+    padding:15px;
+  }
+
+  section{
+    flex:3;
+    padding:15px;
+    background:#f2f2f2;
+    margin-right:10px;
+  }
+
+  article{
+    background:white;
+    padding:10px;
+    border:1px solid #ccc;
+  }
+
+  aside{
+    flex:1;
+    padding:15px;
+    background:#e0e0e0;
+  }
+/* Task - 47*/
+.content{
+    height:1500px;   /* 👈 forces scrolling */
+    background: linear-gradient(#f9f9f9, #ddd);
+    padding:20px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>JavaScript Tasks (1–50)</h1>
+
+<!-- 1 -->
+<section>
+<h2>Task 1: Greeting based on time</h2>
+<p id="greet"></p>
+</section>
+
+<!-- 2 -->
+<section>
+<h2>Task 2: Change heading colors</h2>
+<h3>Heading One</h3>
+<h4>Heading Two</h4>
+<button onclick="changeHeadings()">Change Color</button>
+</section>
+
+<!-- 3 -->
+<section>
+<h2>Task 3: Enter key message</h2>
+<input id="enterInput" placeholder="Press Enter">
+<p id="enterMsg"></p>
+</section>
+
+<!-- 4 -->
+<section>
+<h2>Task 4: Browser name</h2>
+<p id="browser"></p>
+</section>
+
+<!-- 5 -->
+<section>
+<h2>Task 5: Letter spacing</h2>
+<p id="letter">This is a paragraph</p>
+<button onclick="letter.style.letterSpacing='5px'">Apply</button>
+</section>
+
+<!-- 6 -->
+<section id="bgSection">
+<h2>Task 6: Change one section background</h2>
+<button onclick="bgSection.style.background='lightblue'">Change BG</button>
+</section>
+
+<!-- 7 -->
+<section>
+<h2>Task 7: Total links</h2>
+<a href="#">Link 1</a>
+<a href="#">Link 2</a>
+<p id="linkCount"></p>
+</section>
+
+<!-- 8 -->
+<section>
+<h2>Task 8: Reverse text</h2>
+<input id="rev">
+<p id="revOut"></p>
+</section>
+
+<!-- 9 -->
+<section>
+<h2>Task 9: Hide first list item</h2>
+<ul id="myList">
+<li>Item 1</li>
+<li>Item 2</li>
+</ul>
+<button onclick="myList.children[0].style.display='none'">Hide</button>
+</section>
+
+<!-- 10 -->
+<section>
+<h2>Task 10: Screen size</h2>
+<p id="screenSize"></p>
+</section>
+
+<!-- 11 -->
+<section>
+<h2>Task 11: Text direction</h2>
+<p id="dirText">Sample Text</p>
+<button onclick="toggleDir()">Toggle</button>
+</section>
+
+<!-- 12 -->
+<section>
+<h2>Task 12: Message on blur</h2>
+<input onblur="alert('Input lost focus')">
+</section>
+
+<!-- 13 -->
+<section>
+<h2>Task 13: Even paragraph color</h2>
+<p>Para 1</p>
+<p>Para 2</p>
+<button onclick="evenPara()">Change</button>
+</section>
+
+<!-- 14 -->
+<section>
+<h2>Task 14: Image count</h2>
+<img src="rose garden.jpg">
+<img src="js.png">
+<p id="imgCount"></p>
+</section>
+
+<!-- 15 -->
+<section>
+<h2>Task 15: Upper / Lower toggle</h2>
+<p id="caseText">hello world</p>
+<button onclick="toggleCase()">Toggle</button>
+</section>
+
+<!-- 16 -->
+<section>
+<h2>Task 16: Thank you form</h2>
+<form onsubmit="event.preventDefault();alert('Thank you for submitting!')">
+<input required>
+<button>Submit</button>
+</form>
+</section>
+
+<!-- 17 -->
+<section>
+<h2>Task 17: Border width</h2>
+<div id="box" style="border:2px solid black;">Box</div>
+<button onclick="box.style.borderWidth='6px'">Change</button>
+</section>
+
+<!-- 18 -->
+<section>
+<h2>Task 18: Current URL</h2>
+<p id="url"></p>
+</section>
+
+<!-- 19 -->
+<section>
+<h2>Task 19: Reset one input</h2>
+<input id="resetInput">
+<button onclick="resetInput.value=''">Reset</button>
+</section>
+
+<!-- 20 -->
+<section>
+<h2>Task 20: Word spacing</h2>
+<p id="word">More spacing here</p>
+<button onclick="word.style.wordSpacing='10px'">Apply</button>
+</section>
+
+<!-- 21 -->
+<section>
+<h2>Task 21: Random background</h2>
+<button onclick="randomBG()">Change</button>
+</section>
+
+<!-- 22 -->
+<section>
+<h2>Task 22: Characters without spaces</h2>
+<input id="charInput">
+<p id="charOut"></p>
+</section>
+
+<!-- 23 -->
+<section>
+<h2>Task 23: Hide all inputs</h2>
+<button onclick="hideInputs()">Hide</button>
+</section>
+
+<!-- 24 -->
+<section>
+<h2>Task 24: Page click message</h2>
+</section>
+
+<!-- 25 -->
+<section>
+<h2>Task 25: Header height</h2>
+<header id="head" style="background:#ccc;height:50px;">Header</header>
+<button onclick="head.style.height='100px'">Change</button>
+</section>
+
+<!-- Task 26 -->
+<section>
+  <h2>Task 26: Numbers & Decimals Only</h2>
+
+  <input 
+    type="text" 
+    id="numberInput" 
+    placeholder="Enter numbers or decimal"
+    oninput="validateNumber(this)"
+  >
+
+  <p id="numMsg"></p>
+</section>
+
+<!-- 27 -->
+<section>
+<h2>Task 27: Copy text</h2>
+<input id="copyText" value="Copy me">
+<button onclick="copyTextFunc()">Copy</button>
+<p id="copyMsg"></p>
+</section>
+
+<!-- 28 -->
+<section>
+<h2>Task 28: Total form elements</h2>
+<p id="formCount"></p>
+</section><!-- Task 28 -->
+<section>
+  <h2>Task 28: Total Form Elements</h2>
+
+  <form id="sampleForm">
+    <input type="text" placeholder="Name"><br><br>
+    <input type="email" placeholder="Email"><br><br>
+    <select>
+      <option>Option 1</option>
+      <option>Option 2</option>
+    </select><br><br>
+    <textarea placeholder="Message"></textarea><br><br>
+       <!-- 👇 IMPORTANT FIX HERE -->
+    <button type="button" onclick="countFormElements()">
+      Count Elements
+    </button>
+  </form>
+  <p id="formCount"></p>
+</section>
+
+<section>
+  <h2>Task 29: Toggle Div Borders</h2>
+
+  <!-- Visible Divs -->
+  <div class="box">Div Box 1</div>
+  <div class="box">Div Box 2</div>
+  <div class="box">Div Box 3</div>
+
+  <button type="button" onclick="toggleBorders()">Toggle Borders</button>
+</section>
+
+
+<!-- 30 -->
+<section>
+<h2>Task 30: Last visited time</h2>
+<p id="visit"></p>
+</section>
+
+<!-- 31 -->
+<section>
+<h2>Task 31: Sort names</h2>
+<ul id="names">
+<li>Zara</li>
+<li>Amit</li>
+</ul>
+<button onclick="sortNames()">Sort</button>
+</section>
+
+<!-- 32 -->
+<section>
+<h2>Task 32: Range validation (1–10)</h2>
+<input id="range">
+<button onclick="alert(range.value>=1 && range.value<=10 ? 'Valid' : 'Invalid')">Check</button>
+</section>
+
+<!-- 33 -->
+<section>
+<h2>Task 33: Page direction</h2>
+<button onclick="document.body.dir=document.body.dir==='rtl'?'ltr':'rtl'">Toggle</button>
+</section>
+
+<!-- 34 -->
+<section>
+  <h2>Task 34: Tab Switch Message</h2>
+  <p id="tabMessage">Stay on this tab</p>
+</section>
+
+<!-- 35 -->
+<section>
+<h2>Task 35: Highlight empty fields</h2>
+<form id="f35">
+<input>
+<input>
+<button type="submit">Submit</button>
+</form>
+</section>
+
+<!-- 36 -->
+<section>
+<h2>Task 36: Remove children</h2>
+<div id="childDiv"><p>A</p><p>B</p></div>
+<button onclick="childDiv.innerHTML=''">Remove</button>
+</section>
+
+<!-- 37 -->
+<section>
+  <h2>Task 37: Word Count</h2>
+
+  <input type="text" class="wc" placeholder="Enter text 1">
+  <input type="text" class="wc" placeholder="Enter text 2">
+
+  <button type="button" onclick="countWords()">Count Words</button>
+
+  <p id="wcOut" style="font-weight:bold; color:green;"></p>
+</section>
+<!-- Task 38 -->
+<section>
+  <h2>Task 38: Lock / Unlock form</h2>
+
+  <form id="myForm">
+    <input type="text" placeholder="Name">
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+  </form>
+
+  <button type="button" onclick="toggleLock()">Toggle</button>
+
+  <p id="status">Form is unlocked</p>
+</section>
+
+<section>
+  <h2>Task 39: Refresh Warning</h2>
+  <p>
+    Try refreshing this page, closing the tab, or navigating away.
+    A warning message will appear.
+  </p>
+</section>
+
+
+<!-- 40 -->
+<header>
+  <h2>Header</h2>
+  <p>Website Title</p>
+</header>
+
+<nav>
+  Home | About | Services | Contact
+</nav>
+
+<main>
+  <section>
+    <h3>Main Section</h3>
+
+    <article>
+      <h4>Article</h4>
+      <p>
+        This is the article content.  
+        It represents independent, self-contained content.
+      </p>
+    </article>
+  </section>
+
+  <aside>
+    <h4>Aside</h4>
+    <p>Sidebar related information</p>
+  </aside>
+</main>
+
+<footer>
+  <p>Footer © 2026</p>
+</footer>
+
+
+<section>
+  <h2>Task 41: Toggle Sections</h2>
+
+  <button type="button" onclick="toggleSections()">Toggle Sections</button>
+
+  <!-- Sections to toggle -->
+  <div class="box toggleSection">Section One Content</div>
+  <div class="box toggleSection">Section Two Content</div>
+  <div class="box toggleSection">Section Three Content</div>
+</section>
+
+
+<section>
+  <h2>Task 42: Title Case</h2>
+
+  <input type="text" id="title" placeholder="enter text here">
+  <button type="button" onclick="titleCase()">Convert</button>
+
+  <p id="output"></p>
+</section>
+
+<!-- 43 -->
+<section>
+<h2>Task 43: Background by time</h2>
+<button onclick="timeBG()">Apply</button>
+</section>
+
+<section>
+  <h2>Task 44: Online Message</h2>
+  <p id="status">Checking network status...</p>
+</section>
+
+<!-- 45 -->
+<section>
+<h2>Task 45: Highlight required inputs</h2>
+<input required placeholder="Name">
+<input required placeholder="Email">
+<button onclick="highlightRequired()">Highlight</button>
+</section>
+
+<!-- 46 -->
+<section>
+<h2>Task 46: Checked checkboxes</h2>
+<input type="checkbox" class="chk">
+<input type="checkbox" class="chk">
+<button onclick="alert(document.querySelectorAll('.chk:checked').length)">Count</button>
+</section>
+
+<section>
+  <h2>Task 47: Disable Page Scrolling</h2>
+
+  <button type="button" onclick="disableScroll()">Disable Scroll</button>
+  <button type="button" onclick="enableScroll()">Enable Scroll</button>
+
+  <p><strong>Status:</strong> Try scrolling the page 👇</p>
+</section>
+
+<div class="content">
+  <p>Scrollable content...</p>
+  <p>Scroll down to test disable/enable scroll.</p>
+</div>
+
+
+<!-- 48 -->
+<section>
+<h2>Task 48: Two column layout</h2>
+<div class="two-column">
+<div>Left Column</div>
+<div>Right Column</div>
+</div>
+</section>
+
+<!-- 49 -->
+<section>
+<h2>Task 49: Copy success message</h2>
+<input id="copyText1" value="Copy me1">
+<button onclick="copyTextFunc()">Copy</button>
+<p id="copyMsg1"></p>
+</section>
+</section>
+
+<!-- 50 -->
+<section>
+<h2>Task 50: Change meta description</h2>
+<button onclick="changeMeta()">Change</button>
+</section>
+
+<script>
+// Task 1
+let h=new Date().getHours();
+greet.innerText=h<12?"Good Morning":h<18?"Good Afternoon":"Good Evening";
+
+// Task 2
+function changeHeadings(){
+document.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(h=>h.style.color="blue");
+}
+
+// Task 3
+enterInput.addEventListener("keydown",e=>{
+if(e.key==="Enter") enterMsg.innerText="You pressed Enter!";
+});
+
+// Task 4
+browser.innerText=navigator.userAgent;
+
+// Task 7
+linkCount.innerText="Total links: "+document.links.length;
+
+// Task 8
+rev.oninput=()=>revOut.innerText=rev.value.split("").reverse().join("");
+
+// Task 10
+screenSize.innerText="Width: "+screen.width+" Height: "+screen.height;
+
+// Task 11
+function toggleDir(){
+dirText.dir=dirText.dir==="rtl"?"ltr":"rtl";
+}
+
+// Task 13
+function evenPara(){
+document.querySelectorAll("p:nth-of-type(even)").forEach(p=>p.style.color="red");
+}
+
+// Task 14
+imgCount.innerText="Images: "+document.images.length;
+
+// Task 15
+let upper=true;
+function toggleCase(){
+caseText.innerText=upper?caseText.innerText.toUpperCase():caseText.innerText.toLowerCase();
+upper=!upper;
+}
+
+// Task 18
+url.innerText=location.href;
+
+// Task 21
+function randomBG(){
+document.body.style.background="#"+Math.random().toString(16).slice(2,8);
+}
+
+// Task 22
+charInput.oninput=()=>charOut.innerText=charInput.value.replace(/\s/g,"").length;
+
+// Task 23
+function hideInputs(){
+document.querySelectorAll("input").forEach(i=>i.style.display="none");
+}
+
+   //Task - 26
+function validateNumber(input) {
+  // Remove invalid characters
+  input.value = input.value.replace(/[^0-9.]/g, "");
+
+  // Allow only one decimal point
+  if ((input.value.match(/\./g) || []).length > 1) {
+    input.value = input.value.slice(0, -1);
+  }
+
+  document.getElementById("numMsg").innerText =
+    "Valid input: " + input.value;
+}
+ 
+
+// Task 27
+function copyTextFunc(){
+navigator.clipboard.writeText(copyText.value).then(()=>{
+copyMsg.innerText="Text copied successfully!";
+});
+}
+
+ //Task 28
+function countFormElements() {
+  const form = document.getElementById("sampleForm");
+  const count = form.elements.length;
+
+  document.getElementById("formCount").innerText =
+    "Total form elements count: " + count;
+}
+
+// Task 29
+let borderVisible = false;
+
+function toggleBorders() {
+  const divs = document.querySelectorAll("div");
+
+  divs.forEach(div => {
+    div.style.border = borderVisible ? "none" : "2px solid black";
+  });
+
+  borderVisible = !borderVisible;
+}
+
+// Task 30
+visit.innerText=localStorage.lastVisit||"First Visit";
+localStorage.lastVisit=new Date();
+
+// Task 31
+function sortNames(){
+let items=[...names.children].map(li=>li.innerText).sort();
+names.innerHTML=items.map(i=>`<li>${i}</li>`).join("");
+}
+
+// Task 34
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) {
+    document.getElementById("tabMessage").innerText =
+      "You switched to another tab!";
+  } else {
+    document.getElementById("tabMessage").innerText =
+      "Welcome back to this tab!";
+  }
+});
+
+// Task 35
+f35.onsubmit=e=>{
+e.preventDefault();
+[...f35.elements].forEach(i=>{if(!i.value)i.classList.add("highlight")});
+};
+
+// Task 37
+function countWords() {
+  const inputs = document.querySelectorAll(".wc");
+  let combinedText = "";
+
+  inputs.forEach(input => {
+    combinedText += input.value + " ";
+  });
+
+  // Remove extra spaces and count words
+  const wordCount = combinedText.trim()
+    ? combinedText.trim().split(/\s+/).length
+    : 0;
+
+  document.getElementById("wcOut").innerText =
+    "Total word count: " + wordCount;
+}
+
+// Task 38
+let isLocked = false;
+
+function toggleLock() {
+  const inputs = document.querySelectorAll("#myForm input");
+
+  inputs.forEach(input => {
+    input.disabled = !isLocked;
+  });
+
+  isLocked = !isLocked;
+
+  document.getElementById("status").innerText =
+    isLocked ? "Form is locked 🔒" : "Form is unlocked 🔓";
+}
+//Task - 39
+window.addEventListener("beforeunload", function (event) {
+  // Required for modern browsers
+  event.preventDefault();
+  event.returnValue = "";
+});
+
+//Task  - 41
+let isVisible = true;
+
+function toggleSections() {
+  const sections = document.querySelectorAll(".toggleSection");
+
+  sections.forEach(section => {
+    section.style.display = isVisible ? "none" : "block";
+  });
+
+  isVisible = !isVisible;
+}
+//task 42
+function titleCase() {
+  const input = document.getElementById("title").value;
+
+  const result = input
+    .toLowerCase()
+    .split(" ")
+    .filter(word => word !== "")
+    .map(word => word[0].toUpperCase() + word.slice(1))
+    .join(" ");
+
+  document.getElementById("output").innerText =
+    "Title Case Output: " + result;
+}
+// Task 43
+function timeBG(){
+let h=new Date().getHours();
+document.body.style.background=h<12?"#fff3cd":h<18?"#d1ecf1":"#d4edda";
+}
+
+// Task 44
+const statusEl = document.getElementById("status");
+
+// Initial status on page load
+function updateStatus() {
+  if (navigator.onLine) {
+    statusEl.innerText = "You are online ✅";
+    statusEl.className = "online";
+  } else {
+    statusEl.innerText = "You are offline ❌";
+    statusEl.className = "offline";
+  }
+}
+
+updateStatus();
+
+// When browser goes offline
+window.addEventListener("offline", () => {
+  statusEl.innerText = "You are offline ❌";
+  statusEl.className = "offline";
+});
+
+// When browser comes online
+window.addEventListener("online", () => {
+  statusEl.innerText = "Back online! Internet connected ✅";
+  statusEl.className = "online";
+});
+
+// Task 45
+function highlightRequired(){
+document.querySelectorAll("input[required]").forEach(i=>i.classList.add("highlight"));
+}
+
+// Task 47
+function disableScroll() {
+  document.body.style.overflow = "hidden";
+}
+
+function enableScroll() {
+  document.body.style.overflow = "auto";
+}
+//Task - 49
+function copyTextFunc(){
+navigator.clipboard.writeText(copyText1.value).then(()=>{
+copyMsg1.innerText="Text copied successfully!";
+});
+}
+// Task 50
+function changeMeta(){
+document.querySelector("meta[name='description']").content="Updated using JavaScript";
+alert("Meta description updated");
+}
+</script>
+
+</body>
+</html>
